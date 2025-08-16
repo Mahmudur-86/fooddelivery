@@ -4,6 +4,7 @@ import { FaSearch } from "react-icons/fa";
 import { RiShoppingBag3Fill } from "react-icons/ri";
 import { dataContext } from '../context/UserContext';
 import { food_items } from '../food';
+import { useSelector } from 'react-redux';
 
 
 
@@ -16,8 +17,10 @@ useEffect(() => {
  let newlist = food_items.filter((item)=>item.food_name.includes(input) || item.food_name.toLowerCase().includes(input))
  setCate(newlist)
 
-,[input]})
+},[input])
 
+let items = useSelector(state=>state.cart)
+console.log(items);
 
   return (
     <div className='w-full h-[100px] flex justify-between items-center px-5 md:px-8 '>
@@ -32,7 +35,7 @@ useEffect(() => {
         setShowCart(true)
       }} >
 <span className='absolute top-0 right-5 text-blue-500 font-semibold text-[18px]'>
-    0
+    {items.length}
 </span>
 <RiShoppingBag3Fill className='w-[40px] h-[40px] text-blue-500 shadow-xl' />
         </div>
